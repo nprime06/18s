@@ -244,15 +244,17 @@ def solve_linf_sharpness_hvp(
 
     for r in range(restarts):
         if init_vecs is not None and r < len(init_vecs):
-            v = torch.where(init_vecs[r].to(device=device, dtype=torch.float64) >= 0, 1.0, -1.0)
+            base = init_vecs[r].to(device=device, dtype=torch.float64)
+            v = torch.where(base >= 0, torch.ones_like(base), -torch.ones_like(base))
         else:
-            v = torch.where(torch.randn(dim, generator=g, dtype=torch.float64).to(device) >= 0, 1.0, -1.0)
+            base = torch.randn(dim, generator=g, dtype=torch.float64).to(device)
+            v = torch.where(base >= 0, torch.ones_like(base), -torch.ones_like(base))
         for _ in range(max_iters):
             hv = hvp_flat(v)
             val = float(torch.dot(v, hv).item())
             if val > best_val:
                 best_val = val
-            v_new = torch.where(hv >= 0.0, 1.0, -1.0)
+            v_new = torch.where(hv >= 0.0, torch.ones_like(hv), -torch.ones_like(hv))
             if torch.equal(v_new, v):
                 break
             v = v_new
@@ -289,7 +291,7 @@ def solve_spectral_sharpness_hvp(
                 pol, _ = _exact_polar(mat)
                 out.append(pol.reshape(orig))
             else:
-                out.append(torch.where(v64 >= 0.0, 1.0, -1.0))
+                out.append(torch.where(v64 >= 0.0, torch.ones_like(v64), -torch.ones_like(v64)))
         return out
 
     for r in range(restarts):
@@ -369,7 +371,7 @@ def compute_alignment_ratio(
     for p, g in zip(params, grads):
         g64 = g.detach().to(torch.float64)
         if geometry == "linf" or p.ndim < 2:
-            u_hat.append(torch.where(g64 >= 0.0, 1.0, -1.0))
+            u_hat.append(torch.where(g64 >= 0.0, torch.ones_like(g64), -torch.ones_like(g64)))
         elif geometry == "spectral":
             mat, orig = _to_2d(g64)
             pol, _ = _exact_polar(mat)
