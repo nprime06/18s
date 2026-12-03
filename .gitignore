@@ -1,0 +1,22 @@
+# Heavy experiment outputs and datasets
+runs/
+data/
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.npz
+*.npy
+
+# Python / env
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.log
