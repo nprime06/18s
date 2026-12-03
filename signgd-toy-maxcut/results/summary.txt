@@ -1,0 +1,87 @@
+runs 345  finite 216  EoS 161
+
+per model (EoS runs): n, #EoS/#runs, median gap_lock, median eta*S/2, median glassy1=1-spike1, ls_mean, sdp_ratio, rc_static-1, solved
+deeplin_L3         n=   14 EoS 10/18 gap 0.000 etaS 0.991 glassy1 0.17 ls 0.067 sdp nan rc-1 0.005 solved 0.70
+diaglin8           n=   16 EoS  2/18 gap 0.000 etaS 0.963 glassy1 0.06 ls 0.000 sdp nan rc-1 0.002 solved 1.00
+deeplin_L4         n=   16 EoS  1/18 gap 0.258 etaS 1.336 glassy1 0.08 ls 0.093 sdp nan rc-1 0.001 solved 0.00
+matfac5x4r2        n=   18 EoS 0/18
+mlp_relu_d3h4      n=   20 EoS  4/18 gap 0.009 etaS 0.924 glassy1 0.15 ls 0.047 sdp nan rc-1 0.011 solved 0.50
+mlp_tanh_d3h4      n=   20 EoS 18/18 gap 0.024 etaS 1.080 glassy1 0.24 ls 0.055 sdp nan rc-1 0.007 solved 0.44
+dig_pca3_h3        n=   21 EoS 12/18 gap 0.020 etaS 1.071 glassy1 0.23 ls 0.037 sdp nan rc-1 0.010 solved 0.33
+mlp_tanh_d4h4      n=   24 EoS 15/18 gap 0.029 etaS 1.093 glassy1 0.32 ls 0.039 sdp nan rc-1 0.005 solved 0.27
+diaglin12          n=   24 EoS  3/18 gap -0.000 etaS 0.963 glassy1 0.20 ls 0.099 sdp nan rc-1 0.003 solved 0.67
+dig_pca4_h3        n=   24 EoS  8/18 gap 0.035 etaS 1.047 glassy1 0.23 ls 0.019 sdp nan rc-1 0.006 solved 0.12
+matfac4x4r3        n=   24 EoS  5/18 gap 0.019 etaS 1.004 glassy1 0.41 ls 0.086 sdp nan rc-1 0.039 solved 0.20
+matfac6x6r2        n=   24 EoS  3/18 gap 0.123 etaS 1.085 glassy1 0.36 ls 0.044 sdp nan rc-1 0.082 solved 0.00
+matfac20r5         n=  200 EoS  5/12 gap 0.093 etaS 1.069 glassy1 0.32 ls 0.052 sdp 1.088 rc-1 0.031 solved 0.00
+diaglin100         n=  200 EoS  2/12 gap 0.107 etaS 1.036 glassy1 0.68 ls 0.160 sdp 1.032 rc-1 0.031 solved 0.00
+mlp_tanh_d10h20    n=  240 EoS 11/12 gap 0.000 etaS 1.016 glassy1 0.47 ls 0.081 sdp 1.084 rc-1 0.004 solved 0.55
+mlp_relu_d10h20    n=  240 EoS  4/12 gap 0.001 etaS 0.975 glassy1 0.25 ls 0.018 sdp 1.044 rc-1 0.008 solved 0.00
+deeplin_d10h10     n=  250 EoS  1/12 gap 0.060 etaS 1.062 glassy1 0.55 ls 0.069 sdp 1.146 rc-1 0.033 solved 0.00
+dig_cnn_c4         n=  400 EoS 12/12 gap 0.040 etaS 1.032 glassy1 0.42 ls 0.070 sdp 1.075 rc-1 0.011 solved 0.00
+dig_pca16_h16      n=  432 EoS 12/12 gap 0.098 etaS 1.123 glassy1 0.66 ls 0.071 sdp 1.156 rc-1 0.013 solved 0.00
+dig_mlp_h8         n=  600 EoS 11/12 gap 0.120 etaS 1.165 glassy1 0.71 ls 0.061 sdp 1.129 rc-1 0.010 solved 0.00
+matfac30r10        n=  600 EoS  4/12 gap 0.030 etaS 1.021 glassy1 0.37 ls 0.058 sdp 1.146 rc-1 0.019 solved 0.00
+mlp_tanh_d20h30    n=  660 EoS 11/12 gap 0.030 etaS 1.037 glassy1 0.69 ls 0.078 sdp 1.114 rc-1 0.002 solved 0.18
+matfac40r20        n= 1600 EoS  1/ 3 gap 0.037 etaS 1.030 glassy1 0.25 ls 0.038 sdp 1.199 rc-1 nan solved 0.00
+mlp_tanh_d40h40    n= 1680 EoS  3/ 3 gap 0.010 etaS 1.019 glassy1 0.62 ls 0.074 sdp 1.133 rc-1 nan solved 0.33
+dig_mlp_h32        n= 2400 EoS  3/ 3 gap 0.062 etaS 1.067 glassy1 0.65 ls 0.046 sdp 1.233 rc-1 nan solved 0.00
+
+Spearman / Pearson of gap_lock with candidate glassiness measures (EoS runs):
+  glassy1         N=161 spearman +0.30  pearson +0.15
+  glassy3         N=161 spearman +0.45  pearson +0.31
+  ls_mean         N=161 spearman -0.01  pearson -0.00
+  ls_med          N=161 spearman +0.03  pearson -0.01
+  1-ls_hit        N=161 spearman +0.34  pearson +0.12
+  log ls_nopt     N=161 spearman +0.37  pearson +0.19
+  round_eig       N=161 spearman +0.24  pearson +0.10
+  round_eig_flip  N=161 spearman +0.23  pearson +0.08
+  sdp_ratio-1     N= 80 spearman +0.39  pearson +0.24
+  rc_static-1     N=154 spearman +0.14  pearson +0.03
+  log n           N=161 spearman +0.27  pearson +0.10
+  r               N=161 spearman +0.37  pearson +0.33
+  n_lam_gt10      N=161 spearman +0.42  pearson +0.27
+
+n<=26 (exact S): N=81 median gap 0.012; frac solved exactly 0.38
+   spike1: spearman +0.23
+   ls_mean: spearman -0.15
+   rc_static: spearman -0.00
+
+n>26: N=80 median gap 0.044; frac solved exactly 0.11
+   spike1: spearman +0.21
+   ls_mean: spearman -0.07
+   rc_static: spearman +0.40
+
+binned by glassy1 = 1 - lam1 (v1.s*)^2/S:
+  [0.0,0.2) N= 35 median gap 0.000  IQR 0.000-0.050
+  [0.2,0.4) N= 51 median gap 0.016  IQR 0.003-0.056
+  [0.4,0.6) N= 28 median gap 0.055  IQR 0.028-0.110
+  [0.6,0.8) N= 30 median gap 0.067  IQR 0.019-0.096
+  [0.8,1.0) N= 17 median gap 0.045  IQR 0.010-0.120
+binned by local-search deficit ls_mean:
+  [0.00,0.01) N=  7 median gap 0.006
+  [0.01,0.03) N= 18 median gap 0.031
+  [0.03,0.06) N= 56 median gap 0.036
+  [0.06,0.10) N= 66 median gap 0.045
+  [0.10,1.00) N= 14 median gap 0.003
+
+partial Spearman (controls: r, log n), and within-model Spearman pooled (mean over models with >=6 EoS runs):
+  glassy1         partial +0.13   within-model mean +0.04 over 10 models
+  glassy3         partial +0.37   within-model mean +0.18 over 10 models
+  1-ls_hit        partial +0.26   within-model mean +0.15 over 10 models
+  log ls_nopt     partial +0.31   within-model mean +0.08 over 9 models
+  n_lam_gt10      partial +0.43   within-model mean +0.24 over 10 models
+  sdp_ratio-1     partial +0.41   within-model mean -0.06 over 5 models
+  rc_static-1     partial +0.17   within-model mean +0.06 over 10 models
+  round_eig_flip  partial +0.09   within-model mean +0.07 over 10 models
+
+gap vs r (median over EoS runs):
+  r=1.05 N= 36 gap 0.008  eta*S/2 1.010  eta*k_lock/2 0.998
+  r=1.20 N= 33 gap 0.015  eta*S/2 1.047  eta*k_lock/2 1.001
+  r=1.40 N= 30 gap 0.046  eta*S/2 1.080  eta*k_lock/2 1.010
+  r=1.70 N= 23 gap 0.053  eta*S/2 1.085  eta*k_lock/2 1.011
+  r=2.00 N= 22 gap 0.059  eta*S/2 1.086  eta*k_lock/2 1.012
+  r=2.60 N= 17 gap 0.048  eta*S/2 1.119  eta*k_lock/2 1.007
+
+locked s == sign(g)? median frac agree: 1.0   sd already SPI fixed point: 0.8509316770186336
+osc_rel median 0.15274331717408715 IQR [0.08213676 0.23290671]
