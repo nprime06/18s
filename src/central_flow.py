@@ -245,8 +245,10 @@ def solve_central_flow(
         else:
             p_h = [torch.nn.Parameter(p.detach().clone().to(torch.float64)) for p in W_cur]
             H_c = compute_exact_hessian(lambda: loss_from_params(p_h), p_h)
-        lam, _ = _top_eig_precond(H_c, ops_c, W_cur)
-        return lam
+        P_half = _assemble_P_half_matrix(ops_c, W_cur)
+        H_tilde = P_half @ H_c @ P_half
+        H_tilde = 0.5 * (H_tilde + H_tilde.T)
+        return float(torch.linalg.eigvalsh(H_tilde)[-1].item())
 
     def compute_rhs(
         t_val: float,
