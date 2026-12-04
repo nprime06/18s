@@ -136,27 +136,39 @@ def main() -> None:
     # Optional synthesis override file
     synth_path = os.path.join(reports_dir, "synthesis.json")
     executive_summary = ""
+    executive_bullets = []
+    synthesis_cards = []
     synthesis_paragraphs = []
     synthesis_table = None
     followups = []
+    branch_stories = {}
     if os.path.exists(synth_path):
         with open(synth_path, "r", encoding="utf-8") as f:
             sdata = json.load(f)
         executive_summary = sdata.get("executive_summary", "")
+        executive_bullets = sdata.get("executive_bullets", [])
+        synthesis_cards = sdata.get("synthesis_cards", [])
         synthesis_paragraphs = sdata.get("synthesis_paragraphs", [])
         synthesis_table = sdata.get("synthesis_table")
         followups = sdata.get("followups", [])
+        branch_stories = sdata.get("branch_stories", {})
     elif loaded_data:
         executive_summary = (
             f"Incremental briefing: {len(loaded_data)} of 4 research branches completed "
             f"({total_wall_min:.1f} min compute). Full cross-tier synthesis will finalize once all branches complete."
         )
 
+    for (key, _, _, _), b in zip(BRANCH_META, branches):
+        if key in branch_stories:
+            b["story"] = branch_stories[key]
+
     manifest = {
         "total_wall_minutes": total_wall_min,
         "executive_summary": executive_summary,
+        "executive_bullets": executive_bullets,
         "scorecard": scorecard,
         "branches": branches,
+        "synthesis_cards": synthesis_cards,
         "synthesis_paragraphs": synthesis_paragraphs,
         "synthesis_table": synthesis_table,
         "health_rows": health_rows,
