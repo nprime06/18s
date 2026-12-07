@@ -557,7 +557,7 @@ NARRATIVE_HTML = r"""<!DOCTYPE html>
   <figure>
     <img src="data:image/png;base64,{{ figs.b1_f1 }}" alt="Stability Phase Diagrams" />
     <figcaption>
-      <strong>Figure 1 — Stability cliffs and "many edges" across five exact quadratics.</strong> Each curve plots the fraction of 10 random initializations that remain bounded after 600 steps. Notice how GD (slate) is a razor-sharp vertical cliff right at 2/λ<sub>max</sub>, whereas RMSProp (blue), SignGD-Unscaled (orange), and Shampoo-1S/2S (teal/purple) exhibit intermediate transition bands where stability depends on the random starting point — directly confirming Zaika &amp; Shumaylov's "many edges of stability."
+      <strong>Figure 1 — Exact stability thresholds (left) and "One Edge vs. Many Edges" across 25 random initializations (right).</strong> Left: normalizing every optimizer's empirical critical LR by its exact theoretical limit (2/λ<sub>max</sub>, 2/<i>S</i><sub>∞</sub>, or 2/<i>S</i><sub>op</sub>) puts all models on a single axis where <code>1.0</code> is theory. GD, aligned SignGD, and Kronecker Muon sit right on <code>1.00×</code>, whereas frustrated Spin-Glass SignGD survives to <strong>1.17× (1.13–1.21×)</strong> and non-Kronecker Muon to <strong>1.05×</strong>. Right: sorting 25 seeds reveals GD's ruler-straight vertical cliff ("One Edge"), SignGD-Scaled's jagged coastline past 2/<i>S</i><sub>∞</sub>, and RMSProp's fractal band of interwoven EoS and divergence ("Many Edges").
     </figcaption>
   </figure>
 
@@ -566,7 +566,7 @@ NARRATIVE_HTML = r"""<!DOCTYPE html>
       The alignment trajectories (Figure 2) immediately confirmed half of our suspicion, while adding a crucial twist. On an axis-aligned spiked quadratic, SignGD aligns <strong>100%</strong> with the worst-case Max-Cut direction (ρ<sub>∞</sub> = 1.000). On a rotated spiked Hessian or an adversarial Spin-Glass, average alignment drops sharply to <strong>58–59%</strong>.
     </p>
     <p>
-      Yet despite that 40% gap in <em>average</em> alignment, SignGD-Scaled on Spin-Glass still destabilized right around <strong>1.09×</strong> of the worst-case threshold 2/<i>S</i><sub>∞</sub> (only modestly higher than the 0.90× cliff on spiked quadratics). Why? Look at the red curve in Figure 2 (left): even though its mean sits at 0.59, occasional fluctuations spike up near 0.78–0.80. On a pure quadratic, a single burst of alignment above 2/(η<i>S</i><sub>∞</sub>) amplifies exponentially and breaks stability.
+      Yet despite that 40% gap in <em>average</em> alignment, SignGD-Scaled on Spin-Glass still destabilized around <strong>1.17×</strong> of the worst-case threshold 2/<i>S</i><sub>∞</sub> (1.13–1.21× across 25 seeds, vs. 1.00× on spiked quadratics). Why doesn't 59% average alignment buy 1.7× extra step size? Look at the red curve in Figure 2 (left): even though its mean sits at 0.59, occasional fluctuations spike up near 0.78–0.80. On a pure quadratic, a single burst of alignment above 2/(η<i>S</i><sub>∞</sub>) amplifies exponentially and breaks stability.
     </p>
   </div>
 
@@ -862,7 +862,7 @@ NARRATIVE_HTML = r"""<!DOCTYPE html>
         <tr>
           <td><strong>1. Max-Cut Paradox &amp; Many Edges</strong></td>
           <td><span class="badge b-nu">Nuanced</span></td>
-          <td>Spin-Glass alignment drops to 59% (still destabilizing near 1.09× of 2/<i>S</i><sub>∞</sub>), non-Euclidean optimizers show seed-dependent "many edges," and <strong>real neural nets self-align to 90–92% at EoS</strong>.</td>
+          <td>Spin-Glass alignment drops to 59% (surviving to <strong>1.17×</strong> of 2/<i>S</i><sub>∞</sub> across 25 seeds; non-Kronecker Muon to 1.05×), RMSProp shows a 2× fractal band of "many edges," and <strong>real neural nets self-align to 90–92% at EoS</strong>.</td>
         </tr>
         <tr>
           <td><strong>2. River-Valley Excitation &amp; Implicit Bias</strong></td>
